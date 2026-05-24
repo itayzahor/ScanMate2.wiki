@@ -2,8 +2,6 @@ ScanMate is a mobile app that scans a physical chess game using your phone's cam
 
 Point your camera at the board, press record, and play your game. When you're done, ScanMate gives you the full move list, a step-through game review, and Stockfish analysis — all from a real-world game with no manual input.
 
-
-
 ---
 
 ## Table of Contents
