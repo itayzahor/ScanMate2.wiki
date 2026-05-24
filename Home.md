@@ -1,15 +1,26 @@
-ScanMate is a mobile app that scans a physical chess game using your phone's camera and converts it into a digital record.
 
-Point your camera at the board, press record, and play your game. When you're done, ScanMate gives you the full move list, a step-through game review, and Stockfish analysis — all from a real-world game with no manual input.
+ScanMate is a mobile application designed to bridge the gap between physical chess boards and digital analysis.
 
----
+Chess players have always had to choose between the tactile experience of an over-the-board game and the analytical power of software tools — ScanMate eliminates that trade-off.
 
-## Table of Contents
+By pointing your phone camera at any physical board, ScanMate uses a custom-trained computer vision pipeline to recognize the position in real time and track every move as it happens. The resulting game feeds directly into a Stockfish-powered analysis engine, all without leaving the app.
 
-1. [What is ScanMate?](1.-What-is-ScanMate%3F)
-2. [ML Models — Training Data](2.-ML-Models-—-Training-Data)
-3. [Board Recognition Flow](3.-Board-Recognition-Flow)
-4. [Scanning a Full Game](4.-Scanning-a-Full-Game)
-5. [Test & Debug Tools](5.-Test-&-Debug-Tools)
-6. [Mobile App (React Native)](6.-Mobile-App-(React-Native))
-7. [Backend API (Node.js)](7.-Backend-API-(Node.js))
+Whether you want to quickly scan a position mid-game, record an entire tournament game from start to finish, or set up any position for deep engine analysis, ScanMate handles it through a single mobile interface. No special board, no embedded sensors, no internet-connected pieces — just a phone and a chessboard.
+
+📺 [ScanMate - Video Demonstration](https://youtu.be/9tf8UBQ1B8c?si=LNTc6At6FCs526eh)
+
+### ScanMate is buit from:
+
+* Scan Board — Capture a single still image → get the FEN of the current position instantly.
+
+* Scan Game — Record a live game frame-by-frame. The server tracks every move and returns the full move list in SAN notation.
+
+* Review & Analyze — Step through the game, edit the position, run Stockfish analysis, and see the best-move arrow on the board.
+
+* Friends & Challenges — Issue position challenges to friends and play real-time games over the app.
+
+### The system is split into three independent services:
+
+* server (ML) — Python FastAPI, YOLOv11, OpenCV, Stockfish.
+* API server — Node.js / Express / MongoDB / Socket.IO.
+* Mobile app — React Native.
